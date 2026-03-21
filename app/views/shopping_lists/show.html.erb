@@ -1,0 +1,147 @@
+<div class="row justify-content-center mt-4">
+  <div class="col-md-8">
+    <div class="card shadow border-0">
+
+      <%# --- NAGŁÓWEK LISTY --- %>
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+        <h2 class="mb-0 fs-4"><%= @shopping_list.name %></h2>
+        <%= link_to "Powrót", shopping_lists_path, class: "btn btn-light btn-sm" %>
+      </div>
+
+      <div class="card-body p-4">
+
+        <%# --- SEKCJA PRODUKTÓW (ZGRUPOWANA) --- %>
+        <div class="mb-5">
+          <% if @shopping_list.items.select(&:persisted?).any? %>
+
+            <%# Tutaj dzieje się magia grupowania %>
+            <% @shopping_list.items.select(&:persisted?).sort_by(&:created_at).group_by(&:category).each do |category, items| %>
+
+              <%# Karta dla konkretnej kategorii %>
+              <div class="card mb-3 border-0 shadow-sm">
+                <%# Kolorowy nagłówek kategorii %>
+                <div class="card-header <%= category_color_class(category) %> fw-bold d-flex justify-content-between align-items-center">
+                  <span><%= items.first.human_category %></span>
+                  <span class="badge bg-white text-dark border"><%= items.count %></span>
+                </div>
+
+                <ul class="list-group list-group-flush">
+                  <% items.each do |item| %>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                      <%# Lewa strona: Checkbox i Nazwa %>
+                      <div class="d-flex align-items-center">
+                        <%= button_to toggle_shopping_list_item_path(@shopping_list, item),
+                            method: :patch,
+                            class: "btn btn-link p-0 me-3 text-decoration-none border-0" do %>
+                          <% if item.completed %>
+                            <span class="fs-4">✅</span>
+                          <% else %>
+                            <span class="fs-4">⬜</span>
+                          <% end %>
+                        <% end %>
+
+                        <span class="fs-5" style="<%= 'text-decoration: line-through; color: gray;' if item.completed %>">
+                          <%= item.name %>
+
+                          <%# POPRAWKA 1: Dodane .to_i zabezpiecza przed błędem 'nil > 1' %>
+                          <% if item.quantity.present? %>
+                            <span class="badge bg-secondary rounded-pill ms-2" style="font-size: 0.7em;"><%= item.quantity %></span>
+                          <% end %>
+                        </span>
+                      </div>
+
+                      <%# Prawa strona: Usuwanie %>
+                      <%= button_to [@shopping_list, item], method: :delete,
+                          class: "btn btn-sm btn-outline-danger border-0",
+                          form: { style: "display:inline-block;" },
+                          data: { turbo_confirm: "Na pewno usunąć ten produkt?" } do %>
+                        <i class="bi bi-trash"></i> Usuń
+                      <% end %>
+                    </li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+          <% else %>
+            <div class="text-center py-5 text-muted">
+              <p class="fs-5">Koszyk jest pusty 🛒</p>
+              <p class="small">Dodaj produkty poniżej, a ja posegreguję je za Ciebie!</p>
+            </div>
+          <% end %>
+        </div>
+
+        <%# --- FORMULARZE DODAWANIA (RĘCZNE I AI) --- %>
+                <div class="row mb-4">
+
+                  <%# 1. RĘCZNE DODAWANIE %>
+                            <div class="col-md-6 mb-3 mb-md-0">
+                              <div class="bg-light p-4 rounded shadow-sm border h-100">
+                                <h5 class="card-title h6 mb-3 fw-bold text-primary">Dodaj ręcznie</h5>
+
+                               <%= form_with(model: [@shopping_list, @item], local: true) do |f| %>
+                                               <div class="input-group">
+                                                 <%# Pole na nazwę produktu (rozciągnie się na maxa) %>
+                                                 <%= f.text_field :name, class: "form-control", placeholder: "Nazwa (np. Mleko)", autocomplete: "off", required: true %>
+
+                                                 <%# Pole na ilość (zablokowane na 110 pikseli) %>
+                                                 <%= f.text_field :quantity, class: "form-control", placeholder: "Ilość (np. 2l)", style: "flex: 0 0 70px;" %>
+
+                                                 <%= f.submit "Dodaj +", class: "btn btn-success px-3" %>
+                                               </div>
+                                             <% end %>
+                              </div>
+                            </div>
+
+                  <%# 2. DODAWANIE PRZEZ AI %>
+                  <div class="col-md-6">
+                    <div class="p-4 rounded shadow-sm border h-100" style="background: linear-gradient(145deg, #f3f0ff, #ffffff); border-color: #d1c4e9 !important;">
+                      <h5 class="card-title h6 mb-3 fw-bold" style="color: #6a1b9a;">✨ Inteligentny asystent AI</h5>
+
+                      <%= form_with url: add_from_ai_shopping_list_path(@shopping_list), method: :post, local: true do |f| %>
+                        <div class="input-group">
+                          <%= f.text_field :ai_input, class: "form-control border-purple", placeholder: "np. Składniki na sernik...", autocomplete: "off" %>
+                          <%= f.submit "Generuj", class: "btn text-white px-3", style: "background-color: #8e24aa;", data: { disable_with: "Myślę..." } %>
+                        </div>
+                        <div class="form-text small mt-2 text-muted">
+                          Wpisz nazwę dania, a ja dodam składniki z prawidłowymi ilościami.
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+
+                </div>
+
+        <%# --- SEKCJA WSPÓŁDZIELENIA (Tylko dla właściciela) --- %>
+        <% if @shopping_list.user == current_user %>
+          <hr class="my-5">
+          <div class="row">
+            <div class="col-md-6">
+               <h5 class="h6 mb-3 fw-bold">Zaproś kogoś do listy</h5>
+               <%= form_with url: shopping_list_collaborations_path(@shopping_list), method: :post, class: "input-group mb-3" do |f| %>
+                <%= f.email_field :email, placeholder: "Wpisz email znajomego", class: "form-control" %>
+                <%= f.submit "Udostępnij", class: "btn btn-outline-primary" %>
+              <% end %>
+            </div>
+
+            <div class="col-md-6">
+              <h5 class="h6 mb-3 fw-bold">Dostęp do listy mają:</h5>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-primary text-wrap p-2">
+                  👑 <%= @shopping_list.user.email %>
+                </span>
+                <% @shopping_list.users.each do |collaborator| %>
+                  <span class="badge bg-light text-dark border text-wrap p-2">
+                    👤 <%= collaborator.email %>
+                  </span>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-warning text-dark">
+        <h3 class="mb-0">Edytuj nazwę listy</h3>
+      </div>
+      <div class="card-body">
+        <%= render "form", shopping_list: @shopping_list %>
+        <div class="mt-3">
+          <%= link_to "Anuluj i wróć", shopping_lists_path, class: "btn btn-link text-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

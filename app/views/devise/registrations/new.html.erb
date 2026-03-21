@@ -1,0 +1,37 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow border-0">
+      <div class="card-header bg-success text-white text-center py-3">
+        <h4 class="mb-0">Rejestracja konta</h4>
+      </div>
+      <div class="card-body p-4">
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div class="mb-3">
+            <%= f.label :email, class: "form-label" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password, "Hasło", class: "form-label" %>
+            <input class="form-control" type="password" name="user[password]" id="user_password">
+            <div class="form-text">Minimum 8 znaków, wielka litera, cyfra i znak specjalny.</div>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password_confirmation, "Potwierdź hasło", class: "form-label" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+          </div>
+
+          <div class="d-grid shadow-sm">
+            <%= f.submit "Zarejestruj się", class: "btn btn-success btn-lg" %>
+          </div>
+        <% end %>
+      </div>
+      <div class="card-footer text-center py-3 bg-light">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</div>

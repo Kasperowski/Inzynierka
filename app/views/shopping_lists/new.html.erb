@@ -1,0 +1,43 @@
+<div class="container">
+  <h1>Nowa lista zakupów</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h3>Stwórz ręcznie</h3>
+      <%= render "form", shopping_list: @shopping_list %>
+    </div>
+
+    <div class="col-md-6" style="border-left: 1px solid #ccc; padding-left: 30px;">
+      <h3>✨ Generuj przez AI</h3>
+      <p class="text-muted">Wpisz co chcesz ugotować lub listę produktów, a AI zajmie się resztą.</p>
+
+      <%= form_with url: create_from_ai_shopping_lists_path, method: :post do |f| %>
+        <div class="mb-3">
+          <%= f.label :ai_input, "Twój tekst (np. przepis lub luźne zapiski):" %>
+          <%= f.text_area :ai_input,
+              placeholder: "Np.: Potrzebuję składników na spaghetti bolognese dla 4 osób...",
+              rows: 5,
+              class: "form-control" %>
+        </div>
+
+        <%= f.submit "Generuj inteligentną listę", class: "btn btn-magic", data: { disable_with: "AI pracuje..." } %>
+      <% end %>
+    </div>
+  </div>
+
+  <hr>
+  <%= link_to "Anuluj i wróć", shopping_lists_path, class: "btn btn-secondary" %>
+</div>
+
+<style>
+  .btn-magic {
+    background: linear-gradient(45deg, #6e8efb, #a777e3);
+    color: white;
+    border: none;
+    font-weight: bold;
+  }
+  .btn-magic:hover {
+    background: linear-gradient(45deg, #5a7be3, #8e62d1);
+    color: white;
+  }
+</style>

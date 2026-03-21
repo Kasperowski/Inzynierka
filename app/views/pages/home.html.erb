@@ -1,0 +1,41 @@
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm mt-4">
+  <div class="container-fluid py-5 text-center">
+    <h1 class="display-5 fw-bold text-primary">ShoppingList Pro</h1>
+    <p class="col-md-8 fs-4 mx-auto text-secondary">
+      Twój osobisty asystent zakupowy. Twórz listy, dodawaj produkty i zarządzaj swoimi wydatkami w prosty sposób.
+    </p>
+
+    <hr class="my-4">
+
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+      <% if user_signed_in? %>
+        <%= link_to "Przejdź do moich list", shopping_lists_path, class: "btn btn-primary btn-lg px-4 gap-3 shadow" %>
+        <%= link_to "+ Utwórz nową listę", new_shopping_list_path, class: "btn btn-success btn-lg px-4 shadow" %>
+      <% else %>
+        <%= link_to "Zaloguj się", new_user_session_path, class: "btn btn-primary btn-lg px-4 gap-3 shadow" %>
+        <%= link_to "Zarejestruj konto", new_user_registration_path, class: "btn btn-outline-secondary btn-lg px-4" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="row text-center mt-5">
+  <div class="col-md-4">
+    <div class="p-3">
+      <h3 class="h5">Bezpieczeństwo</h3>
+      <p class="text-muted">Twoje listy są dostępne tylko dla Ciebie dzięki autoryzacji Devise.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="p-3">
+      <h3 class="h5">Prostota</h3>
+      <p class="text-muted">Minimalistyczny interfejs pozwala skupić się na tym, co najważniejsze.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="p-3">
+      <h3 class="h5">Relacyjna baza</h3>
+      <p class="text-muted">Wykorzystanie relacji jeden-do-wielu (HasMany/BelongsTo) zapewnia spójność danych.</p>
+    </div>
+  </div>
+</div>

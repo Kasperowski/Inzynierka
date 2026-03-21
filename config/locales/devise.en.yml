@@ -1,0 +1,55 @@
+pl:
+  errors:
+    messages:
+      not_saved:
+          one: "1 błąd uniemożliwił zapisanie zmian:"
+          few: "%{count} błędy uniemożliwiły zapisanie zmian:"
+          many: "%{count} błędów uniemożliwiło zapisanie zmian:"
+          other: "%{count} błędów uniemożliwiło zapisanie zmian:"
+      too_short:
+          one: "jest za krótkie (minimum 1 znak)"
+          few: "jest za krótkie (minimum %{count} znaki)"
+          many: "jest za krótkie (minimum %{count} znaków)"
+          other: "jest za krótkie (minimum %{count} znaków)"
+      confirmation: "nie zgadza się z hasłem"
+      already_confirmed: "został już potwierdzony, spróbuj się zalogować"
+      confirmation_period_expired: "musi zostać potwierdzony w ciągu %{period}, poproś o nowy link"
+      expired: "wygasł, poproś o nowy"
+      not_found: "nie znaleziono"
+      not_locked: "nie był zablokowany"
+
+  activerecord:
+    errors:
+      messages:
+        confirmation: "nie zgadza się z wpisanym hasłem"
+        too_short:
+            one: "jest za krótkie (minimum 1 znak)"
+            few: "jest za krótkie (minimum %{count} znaki)"
+            many: "jest za krótkie (minimum %{count} znaków)"
+            other: "jest za krótkie (minimum %{count} znaków)"
+    models:
+      user: "użytkownika"
+    attributes:
+      user:
+        email: "Adres e-mail"
+        password: "Hasło"
+        password_confirmation: "Potwierdzenie hasła"
+        current_password: "Obecne hasło"
+
+  devise:
+    confirmations:
+      confirmed: "Twój adres e-mail został pomyślnie potwierdzony."
+      send_instructions: "Za kilka minut otrzymasz wiadomość e-mail z instrukcją, jak potwierdzić konto."
+    failure:
+      already_authenticated: "Jesteś już zalogowany."
+      inactive: "Twoje konto nie zostało jeszcze aktywowane."
+      invalid: "Nieprawidłowy adres e-mail lub hasło."
+      not_found_in_database: "Nieprawidłowy adres e-mail lub hasło."
+      unauthenticated: "Musisz się zalogować lub zarejestrować przed kontynuowaniem."
+      unconfirmed: "Musisz potwierdzić swój adres e-mail przed kontynuowaniem."
+    sessions:
+      signed_in: "Zalogowano pomyślnie."
+      signed_out: "Wylogowano pomyślnie."
+    registrations:
+      signed_up: "Witaj! Rejestracja przebiegła pomyślnie."
+      updated: "Twoje konto zostało pomyślnie zaktualizowane."

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ShoppingList Pro</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container">
+        <%= link_to root_path, class: "navbar-brand fw-bold d-flex align-items-center" do %>
+          <%= image_tag "logo.png",
+                        alt: "ShoppingList Pro Logo",
+                        height: "30",
+                        class: "d-inline-block align-top me-2" %>
+          <span>ShoppingList Pro</span>
+        <% end %>
+
+        <div class="navbar-nav ms-auto d-flex flex-row align-items-center">
+          <% if user_signed_in? %>
+            <span class="navbar-text me-3 text-white">Cześć, <strong><%= current_user.email %></strong></span>
+            <%= link_to "Moje Listy", shopping_lists_path, class: "nav-link me-2" %>
+            <%= button_to "Wyloguj", destroy_user_session_path, method: :delete, class: "btn btn-outline-danger btn-sm" %>
+          <% else %>
+            <%= link_to "Zaloguj się", new_user_session_path, class: "nav-link me-3" %>
+            <%= link_to "Zarejestruj", new_user_registration_path,
+                class: "btn btn-primary btn-sm d-inline-flex align-items-center px-3",
+                style: "height: 32px;" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" id="flash-messages">
+
+      <% if notice %>
+
+        <div class="alert alert-success alert-dismissible fade show shadow-sm <%= 'no-hide' if notice.include?('potwierdzeni') %>" role="alert">
+          <%= notice %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+
+      <% if alert %>
+
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm no-hide" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function setupAlertTimeouts() {
+    // Wybieramy alerty, które:
+    // 1. NIE mają klasy .no-hide
+    // 2. I NIE mają klasy .alert-danger (czerwone)
+    const alerts = document.querySelectorAll('.alert:not(.no-hide):not(.alert-danger)');
+
+    alerts.forEach(function(alert) {
+      setTimeout(function() {
+        if (alert) {
+          // Ładna animacja wyjścia
+          alert.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+          alert.style.opacity = "0";
+          alert.style.transform = "translateY(-20px)";
+
+          setTimeout(() => {
+            if (alert.parentNode) {
+              alert.remove();
+            }
+          }, 800);
+        }
+      }, 5000); // Wydłużamy do 5 sekund dla komfortu czytania
+    });
+  }
+
+  // Obsługa standardowego ładowania i Turbo (Rails 7)
+  document.addEventListener("DOMContentLoaded", setupAlertTimeouts);
+  document.addEventListener("turbo:load", setupAlertTimeouts);
+</script>
+
+  </body>
+</html>
